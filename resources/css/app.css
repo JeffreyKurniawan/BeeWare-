@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   GLOBAL VARIABLES & RESET
+=================================*/
+:root {
+  --primary-blue: #00aeff;
+  --highlight-yellow: #fde047; /* A vibrant yellow */
+  --white: #ffffff;
+  --text-gray: #4b5563;
+  --placeholder-gray: #9ca3af;
+  --border-gray: #d1d5db;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #00aeff;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* ===============================
+   LOGIN TITLE
+=================================*/
+.login-title {
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ===============================
+   LOGIN CARD
+=================================*/
+.login-card {
+  width: 100%;
+  max-width: 30rem; 
+  text-align: center;
+}
+
+/* ===============================
+   LOGO & TITLE
+=================================*/
+.logo-img {
+    width: 100px;      /* ubah sesuai ukuran yang kamu mau */
+    height: auto;
+    display: block;
+    margin: 0 auto 1rem; /* biar center di atas teks/form */
+  }
+  
+.logo-text {
+  position: relative;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+}
+.logo-title {
+    font-size: 5rem; /* sekitar text-8xl */
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.05em;
+    position: relative;
+  }
+.highlight {
+color: #fde047; /* text-yellow-300 */
+}
+  
+.spark {
+    position: absolute;
+    font-size: 1.875rem; /* text-3xl */
+    left: -1.25rem;      /* -left-5 */
+    top: -0.25rem;       /* -top-1 */
+    transform: rotate(-12deg); /* -rotate-12 */
+}
+
+.logo-text h1 {
+  font-size: 5.25rem; 
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.logo .highlight {
+  color: var(--highlight-yellow);
+}
+
+.logo::before {
+  content: '⚡️';
+  position: absolute;
+  font-size: 2rem;
+  left: -20px;
+  top: 0px;
+  transform: rotate(-15deg);
+  opacity: 0.9;
+}
+
+.subtitle {
+  font-size: 1.5rem; 
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+}
+
+/* ===============================
+   INPUT FIELDS
+=================================*/
+.user-info {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-icon {
+  width: 20px;
+  height: 20px;
+  color: #9ca3af;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #374151;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-student-id {
+  width: 100%;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 2.75rem;
+  padding-right: 1rem;
+  color: #1f2937;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.input-student-id:focus {
+  box-shadow: 0 0 0 2px #facc15;
+  border-color: #facc15;
+}
+
+/* ===============================
+   PASSWORD INPUT
+=================================*/
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+.icon-wrapper {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.icon-lock {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #9ca3af;
+}
+
+.input-password {
+  width: 100%;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 2.75rem;
+  padding-right: 1rem;
+  color: #1f2937;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.input-password:focus {
+  box-shadow: 0 0 0 2px #facc15;
+  border-color: #facc15;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--placeholder-gray);
+}
+
+/* ===============================
+   DIVIDER ("OR" LINE)
+=================================*/
+.divider {
+  display: flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.divider .line {
+  flex-grow: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.divider .text {
+  margin: 0 1rem;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===============================
+   MICROSOFT BUTTON
+=================================*/
+.btn-microsoft {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-microsoft:hover {
+  background-color: #f3f4f6;
+}
+
+.icon-microsoft {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+=================================*/
+@media (max-width: 1024px) {
+  .login-card {
+    max-width: 25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 2rem 1rem;
+    background-color: #007acc;
+  }
+
+  .login-card {
+    max-width: 22rem;
+  }
+
+  .logo-text h1 {
+    font-size: 3rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 3rem;
+    background-color: #009eff;
+  }
+
+  .login-card {
+    max-width: 90%;
+  }
+
+  .logo-text h1 {
+    font-size: 2.25rem;
+  }
+
+  .input-student-id,
+  .input-password {
+    font-size: 0.9rem;
+  }
+
+  .btn-microsoft {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.75rem;
+  }
+}
